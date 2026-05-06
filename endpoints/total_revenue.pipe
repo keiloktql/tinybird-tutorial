@@ -1,0 +1,9 @@
+NODE total_revenue_endpoint
+SQL >
+    SELECT 
+        count() AS orders,
+        sum(totalAmount) AS revenue,
+        revenue / orders AS average_order_value
+    FROM orders
+
+TYPE endpoint

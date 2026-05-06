@@ -1,0 +1,14 @@
+DESCRIPTION >
+    Generated from /Users/lele/Code/tinybird-tutorial/tmp-seed-data/orders.ndjson
+
+SCHEMA >
+    orderId String `json:$.orderId`,
+    storeId Int16 `json:$.storeId`,
+    timestamp String `json:$.timestamp`,
+    totalAmount Float32 `json:$.totalAmount`,
+    userId String `json:$.userId`
+
+ENGINE "MergeTree"
+# ENGINE_SORTING_KEY "user_id, timestamp"
+# ENGINE_TTL "timestamp + toIntervalDay(60)"
+# Learn more at https://www.tinybird.co/docs/forward/dev-reference/datafiles/datasource-files

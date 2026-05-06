@@ -1,0 +1,27 @@
+NODE orders_multiprod
+
+SQL >
+	SELECT orderId, items__productId, FROM order_items WHERE length(items__productId) > 1
+
+NODE unrolled_prods
+
+SQL >
+	SELECT orderId, prods FROM orders_multiprod ARRAY JOIN items__productId as prods
+
+NODE prod_pairs
+
+SQL >
+	SELECT distinct t1.orderId, t1.prods as product1, t2.prods as product2
+    	FROM unrolled_prods t1
+    	JOIN unrolled_prods t2 ON t1.orderId = t2.orderId
+    	WHERE product1 != product2
+
+NODE ranking
+
+SQL >
+	SELECT product1, product2, count() as pair_frequency
+	FROM prod_pairs
+	GROUP BY product1, product2
+	ORDER BY product1, product2
+
+TYPE ENDPOINT
